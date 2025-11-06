@@ -1,98 +1,107 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { View, Text, TouchableOpacity, Image, StyleSheet, ScrollView } from 'react-native';
+import { Colors } from '../../constants/theme';
+import { useRouter } from 'expo-router';
 
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+  const router = useRouter();
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+  return (
+    <ScrollView 
+      style={styles.container} 
+      contentContainerStyle={{ alignItems: 'center', paddingBottom: 20, paddingTop: 40 }}
+    >
+      <Image 
+        source={require('../../assets/LangPal_Logo.png')} 
+        style={styles.logo} 
+      />
+      <Text style={styles.title}>Welcome to LangPal</Text>
+      <Text style={styles.subtitle}>
+        Practice languages, track your progress, and earn Macaw Points!
+      </Text>
+
+      {/* Buttons / Features */}
+      <View style={styles.featuresContainer}>
+        <TouchableOpacity style={[styles.horizontalCard, { backgroundColor: Colors.light.palette.blue }]}>
+          <Text style={styles.featureText}>Lessons</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={[styles.horizontalCard, { backgroundColor: Colors.light.palette.red }]}>
+          <Text style={styles.featureText}>Roadmap</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={[styles.horizontalCard, { backgroundColor: Colors.light.palette.green }]}>
+          <Text style={styles.featureText}>Macaw Points</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={[styles.horizontalCard, { backgroundColor: Colors.light.palette.cream }]}>
+          <Text style={[styles.featureText, { color: Colors.light.text }]}>Languages</Text>
+        </TouchableOpacity>
+        
+        <View style={styles.bottomRow}>
+          <TouchableOpacity style={[styles.wideCard, { backgroundColor: Colors.light.palette.yellow }]}>
+            <Text style={[styles.featureText, { color: Colors.light.text }]}>Profile</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={[styles.wideCard, { backgroundColor: Colors.light.palette.red }]}>
+            <Text style={styles.featureText}>Achievements</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+
+      <TouchableOpacity
+        style={[styles.button, { backgroundColor: Colors.light.tint }]}
+        onPress={() => router.push('/(tabs)/conversations')}
+      >
+        <Text style={styles.buttonText}>Find a Partner</Text>
+      </TouchableOpacity>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+  container: { flex: 1, backgroundColor: Colors.light.background, padding: 20 },
+  logo: { width: 120, height: 120, marginBottom: 20, borderRadius: 60, borderWidth: 2, overflow: 'hidden' },
+  title: { fontSize: 24, fontWeight: 'bold', color: Colors.light.text, textAlign: 'center' },
+  subtitle: { fontSize: 16, textAlign: 'center', color: Colors.light.text, marginVertical: 12 },
+
+  featuresContainer: { 
+    width: '100%',
+    marginTop: 20,
+    gap: 10,
+  },
+  horizontalCard: {
+    width: '100%',
+    height: 80,
+    borderRadius: 12,
+    justifyContent: 'center',
     alignItems: 'center',
-    gap: 8,
+    padding: 12,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  bottomRow: {
+    flexDirection: 'row',
+    gap: 10,
+    height: 100,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  wideCard: {
+    flex: 1,
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 12,
+  },
+  featureText: { 
+    color: Colors.light.palette.white, 
+    fontWeight: '600', 
+    fontSize: 16, 
+    textAlign: 'center', 
+  },
+
+  button: { 
+    padding: 12, 
+    borderRadius: 8, 
+    marginTop: 30, 
+    alignItems: 'center',
+    width: '100%',
+  },
+  buttonText: { 
+    color: Colors.light.palette.white, 
+    fontWeight: '600', 
+    fontSize: 16 
   },
 });
