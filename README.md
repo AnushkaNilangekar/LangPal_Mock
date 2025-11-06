@@ -1,50 +1,79 @@
-# Welcome to your Expo app 👋
+# LangPal
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+LangPal is a **cross-platform language learning companion app** built with **React Native** and **Expo**. It allows users to track their language learning progress, connect with language partners, and earn Macaw Points through lessons and achievements. The app focuses on a **vibrant, theme-driven UI** with intuitive navigation and responsive layouts.
 
-## Get started
+---
 
-1. Install dependencies
+## Features
 
-   ```bash
-   npm install
-   ```
+### Home
+- Welcome dashboard with **feature cards** (Lessons, Roadmap, Macaw Points, Languages, Achievements)
+- Quick access to **find a partner**
+- Scrollable layout with responsive design
 
-2. Start the app
+### Partner Search (Conversations)
+- Browse potential language partners
+- Support for **multiple native and learning languages**
+- “Start Conversation” buttons for initiating chats
 
-   ```bash
-   npx expo start
-   ```
+### Profile
+- Display user **avatar, name, languages, stats, achievements, and badges**
+- Stats cards for lessons completed, Macaw Points, and streaks
+- Achievements and badges shown as **cards and pill-style indicators**
+- Quick action feature cards for **Edit Profile, Settings, and Help**
 
-In the output, you'll find options to open the app in a
+### Theme
+- Centralized **theme system** with colors, fonts, and design tokens
+- Supports light and dark modes
+- Colors used: Blue, Red, Green, Yellow, Cream, Black, White
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Technical Details
 
-## Get a fresh project
+- **Frontend:** React Native + Expo
+- **Navigation:** Expo Router with Bottom Tab Navigator
+- **State & Layout:** React hooks, Flexbox with wrapping, ScrollView for scrollable content
+- **Styling:** Theme-driven colors and typography
+- **Assets:** Logo and avatars are managed locally and via URLs
+- **Platform Support:** iOS, Android, Web
 
-When you're ready, run:
+---
 
-```bash
-npm run reset-project
-```
+## Installation
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+1. Clone the repository:  
+git clone https://github.com/yourusername/langpal.git  
+cd langpal
 
-## Learn more
+2. Install dependencies:  
+npm install
 
-To learn more about developing your project with Expo, look at the following resources:
+3. Start the Expo development server:  
+npx expo start
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+4. Open in simulator, device, or web browser.
 
-## Join the community
+---
 
-Join our community of developers creating universal apps.
+## Design Choices
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- **Theme-first approach** ensures consistent colors and fonts across screens.  
+- **ScrollView and flexWrap** used for responsive layouts.  
+- **Pill-style indicators** and **cards** make stats, languages, badges, and achievements visually distinct.  
+- Inspired by **Duolingo’s structured learning layout** for clean, intuitive navigation.
+
+---
+
+## Screenshots
+
+<img src="https://github.com/user-attachments/assets/51d62429-f1f1-4011-92a7-49174cd4f652" width="200" />
+<img src="https://github.com/user-attachments/assets/2c0b624b-d8b5-4248-b7aa-4cb0c404f1af" width="215" />
+<img src="https://github.com/user-attachments/assets/10f32b5a-fd7f-40d1-ac3a-bef569817dce" width="180" />
+<img src="https://github.com/user-attachments/assets/96ba3d17-3943-4a98-8c93-fab39639cca1" width="220" />
+
+---
+
+## License
+
+MIT License © 2025
